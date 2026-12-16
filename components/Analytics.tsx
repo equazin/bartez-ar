@@ -76,20 +76,40 @@ export function Analytics() {
   );
 }
 
+/**
+ * Corre `send` cuando la etiqueta ya está en la página. Con permiso aceptado pero la etiqueta todavía cargando
+ * (por ejemplo, al entrar directo a una página que mide al montarse), reintenta unos segundos en vez de perder el evento.
+ */
+function whenReady(isReady: () => boolean, send: () => void, attempt = 0) {
+  if (isReady()) {
+    send();
+    return;
+  }
+  if (attempt >= 40 || getConsentSnapshot() !== "accept") return;
+  window.setTimeout(() => whenReady(isReady, send, attempt + 1), 250);
+}
+
+// @ts-expect-error gtag inyectado por la etiqueta de Google
+const gtagReady = () => typeof window.gtag === "function";
+// @ts-expect-error fbq inyectado por Meta Pixel
+const fbqReady = () => typeof window.fbq === "function";
+
 /** Evento genérico → GA4 + Meta Pixel. */
 export function track(event: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   // @ts-expect-error gtag inyectado por GA4
-  if (window.gtag) window.gtag("event", event, params);
-  // @ts-expect-error fbq inyectado por Meta Pixel
-  if (window.fbq) window.fbq("trackCustom", event, params);
+  whenReady(gtagReady, () => window.gtag("event", event, params));
+  if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
+    // @ts-expect-error fbq inyectado por Meta Pixel
+    whenReady(fbqReady, () => window.fbq("trackCustom", event, params));
+  }
 }
 
 /** Conversión de Google Ads. No hace nada si la cuenta o la etiqueta no están configuradas. */
 function adsConversion(label: string | undefined) {
   if (typeof window === "undefined" || !ADS_ID || !label) return;
   // @ts-expect-error gtag inyectado por la etiqueta de Google
-  if (window.gtag) window.gtag("event", "conversion", { send_to: `${ADS_ID}/${label}` });
+  whenReady(gtagReady, () => window.gtag("event", "conversion", { send_to: `${ADS_ID}/${label}` }));
 }
 
 /** Clic en un enlace a WhatsApp: contacto iniciado (todavía no es un lead con datos). */
@@ -100,10 +120,21 @@ export function trackWhatsAppClick(placement: string) {
   if (typeof window !== "undefined" && window.fbq) window.fbq("track", "Contact");
 }
 
+/** Marca de que este navegador ya contó un lead hace instantes (la usa /gracias para no contarlo dos veces). */
+export const LEAD_RECIENTE_KEY = "bartez:lead-medido";
+
 /** Conversión (lead). Mantiene compatibilidad con /gracias. */
 export function trackConversion(event: string, params?: Record<string, unknown>) {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(LEAD_RECIENTE_KEY, String(Date.now()));
+  } catch {
+    // Sin almacenamiento se mide igual.
+  }
   track(event, params);
   adsConversion(ADS_LEAD_LABEL);
-  // @ts-expect-error fbq estándar de Lead
-  if (typeof window !== "undefined" && window.fbq) window.fbq("track", "Lead", params);
+  if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
+    // @ts-expect-error fbq estándar de Lead
+    whenReady(fbqReady, () => window.fbq("track", "Lead", params));
+  }
 }
