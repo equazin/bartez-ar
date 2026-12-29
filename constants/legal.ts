@@ -11,7 +11,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "privacidad",
     title: "Política de privacidad",
-    updated: "2026-12-29",
+    updated: "2026-06-21",
     intro:
       "En Bartez Tecnología respetamos tu privacidad. Esta política explica qué datos personales recolectamos a través de este sitio, con qué finalidad y cómo los protegemos, en cumplimiento de la Ley 25.326 de Protección de Datos Personales de la República Argentina.",
     sections: [
@@ -19,7 +19,7 @@ export const legalPages: LegalPage[] = [
       { h: "2. Qué datos recolectamos", p: "Recolectamos los datos que completás voluntariamente en nuestros formularios de contacto, cotización y descargas: razón social, nombre, email corporativo, teléfono, tipo de consulta y el mensaje o detalle del pedido. También recopilamos datos de navegación de forma anónima mediante herramientas de analítica." },
       { h: "3. Finalidad", p: "Usamos tus datos exclusivamente para responder tu consulta, elaborar cotizaciones, gestionar tu cuenta corporativa y mejorar nuestros servicios. No vendemos ni cedemos tus datos a terceros con fines comerciales ajenos a Bartez." },
       { h: "4. Terceros y encargados", p: "Para operar el sitio y gestionar las consultas utilizamos proveedores que actúan como encargados del tratamiento: plataformas de CRM (Apollo, monday.com), envío de correo (Resend), hosting (Vercel) y analítica (Google Analytics, Microsoft Clarity) y medición publicitaria (Google Ads, Meta). Estos proveedores tratan los datos únicamente para prestarnos el servicio." },
-      { h: "5. Cookies", p: "Utilizamos cookies propias y de terceros para recordar tus preferencias y medir el tráfico del sitio de forma agregada. Las cookies de medición se activan al ingresar al sitio. Podés rechazarlas desde el aviso de cookies: en ese caso dejamos de medir y borramos las que se hayan guardado. También podés configurar tu navegador para bloquearlas." },
+      { h: "5. Cookies", p: "Utilizamos cookies propias y de terceros para recordar tus preferencias y medir el tráfico del sitio de forma agregada. Podés aceptarlas o rechazarlas desde el aviso de cookies, y configurar tu navegador para bloquearlas." },
       { h: "6. Conservación", p: "Conservamos tus datos durante el tiempo necesario para gestionar tu consulta y la relación comercial, y luego durante los plazos legales aplicables." },
       { h: "7. Tus derechos", p: "Podés ejercer en cualquier momento tus derechos de acceso, rectificación, actualización y supresión de tus datos escribiendo a ventas@bartez.com.ar. La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende denuncias relacionadas con el incumplimiento de las normas sobre protección de datos personales." },
       { h: "8. Cambios", p: "Podemos actualizar esta política. Publicaremos cualquier cambio en esta misma página con su fecha de actualización." },
