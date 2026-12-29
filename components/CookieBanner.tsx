@@ -1,10 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { cookie } from "../constants";
 import { getConsentSnapshot, saveConsent, subscribeConsent, type ConsentChoice } from "../lib/consent";
 
+/**
+ * Aviso de cookies. Va en el layout raíz: sin aceptarlo no se carga la medición, así que tiene que aparecer en
+ * cualquier página de entrada (los anuncios llevan a /soluciones, /revendedores, etc., no a la portada).
+ */
 export function CookieBanner() {
+  const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, () => "reject");
 
   const decide = (v: ConsentChoice) => {
@@ -15,10 +21,10 @@ export function CookieBanner() {
     }
   };
 
-  if (consent) return null;
+  if (consent || pathname.startsWith("/admin")) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-3 z-[45] mx-auto max-w-[560px] rounded-2xl border border-white/10 bg-[#070a16] p-4 text-white shadow-2xl md:left-6 md:right-auto">
+    <div className="fixed inset-x-3 bottom-20 z-[45] mx-auto max-w-[560px] rounded-2xl border border-white/10 bg-[#070a16] p-4 text-white shadow-2xl md:bottom-3 md:left-6 md:right-auto">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <p className="text-[13px] text-slate-300">{cookie.text}</p>
         <div className="flex flex-none gap-2">

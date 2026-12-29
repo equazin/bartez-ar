@@ -20,7 +20,6 @@ import { company, partners } from "@/constants";
 import { capabilities } from "@/lib/capabilities";
 import { getDynamicSuccessCases } from "@/lib/db-content";
 import { CaseListCard } from "@/components/CaseListCard";
-import { CookieBanner } from "@/components/CookieBanner";
 import { CorporateSolutionsShowcase } from "@/components/CorporateSolutionsShowcase";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -380,7 +379,6 @@ export async function HomeBlueWholesale() {
 
       </main>
       <Footer />
-      <CookieBanner />
     </>
   );
 }

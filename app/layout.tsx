@@ -9,6 +9,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { AttributionTracker } from "../components/AttributionTracker";
+import { CookieBanner } from "../components/CookieBanner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -130,6 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <AttributionTracker />
         <WhatsAppFloat />
+        <CookieBanner />
         <Analytics />
         <VercelAnalytics />
         <SpeedInsights />
