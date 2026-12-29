@@ -6,7 +6,7 @@ import { cookie } from "../constants";
 import { getConsentSnapshot, saveConsent, subscribeConsent, type ConsentChoice } from "../lib/consent";
 
 /**
- * Aviso de cookies. Va en el layout raíz: sin aceptarlo no se carga la medición, así que tiene que aparecer en
+ * Aviso de cookies. Va en el layout raíz: la medición arranca activa y acá se puede rechazar, así que tiene que aparecer en
  * cualquier página de entrada (los anuncios llevan a /soluciones, /revendedores, etc., no a la portada).
  */
 export function CookieBanner() {

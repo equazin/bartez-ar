@@ -51,7 +51,7 @@ export const faq = {
 };
 
 export const cookie = {
-  text: "Usamos cookies para mejorar tu experiencia y medir el tráfico del sitio.",
+  text: "Usamos cookies para medir el tráfico y mejorar el sitio. Ya están activas; si no querés, podés rechazarlas.",
   accept: "Aceptar",
   reject: "Rechazar",
 };

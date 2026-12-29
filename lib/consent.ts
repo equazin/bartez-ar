@@ -8,6 +8,14 @@ export function getConsentSnapshot(): ConsentChoice | null {
   return value === "accept" || value === "reject" ? value : null;
 }
 
+/**
+ * La medición arranca activa: se mide salvo que la persona haya tocado "Rechazar" (el aviso lo dice y lo permite
+ * en cualquier página pública). Quien ya rechazó sigue sin medirse.
+ */
+export function measurementAllowed(): boolean {
+  return typeof window !== "undefined" && getConsentSnapshot() !== "reject";
+}
+
 export function subscribeConsent(onStoreChange: () => void): () => void {
   window.addEventListener(CONSENT_EVENT, onStoreChange);
   window.addEventListener("storage", onStoreChange);
